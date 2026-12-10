@@ -1798,9 +1798,23 @@ namespace splashkit_lib
     void draw_all_sprites();
 
     /**
+     * draws all of the sprites in the given sprite pack.
+     *
+     * @param name The name of the sprite pack to draw.
+     */
+    void draw_sprite_pack(const string &name);
+
+    /**
      * Update all of the sprites in the current sprite pack.
      */
     void update_all_sprites();
+
+    /**
+     * Update all of the sprites in the given sprite pack.
+     *
+     * @param name The name of the sprite pack to update.
+     */
+    void update_sprite_pack(const string &name);
 
     /**
      * Update all of the sprites in the current sprite pack, passing in a
@@ -1813,11 +1827,30 @@ namespace splashkit_lib
     void update_all_sprites(float pct);
 
     /**
+     * Update all of the sprites in the given sprite pack, passing in a
+     * percentage value to indicate the percentage to update.
+     *
+     * @param name The name of the sprite pack to update.
+     * @param pct  The percentage of the update to apply.
+     *
+     * @attribute suffix  percent
+     */
+    void update_sprite_pack(const string &name, float pct);
+
+    /**
      * Call the supplied function for all sprites in the current pack.
      *
      * @param fn The sprite function to call on all sprites.
      */
     void call_for_all_sprites(sprite_function *fn);
+
+    /**
+     * Call the supplied function for all sprites in the given pack.
+     *
+     * @param name The name of the sprite pack to call the supplied function on.
+     * @param fn   The sprite function to call on all sprites.
+     */
+    void call_for_sprite_pack(const string &name, sprite_function *fn);
 
     /**
      * Call the supplied function for all sprites in the current pack.
@@ -1828,6 +1861,17 @@ namespace splashkit_lib
      * @attribute suffix  with_value
      */
     void call_for_all_sprites(sprite_float_function *fn, float val);
+
+    /**
+     * Call the supplied function for all sprites in the given pack.
+     *
+     * @param name The name of the sprite pack to call the sppulied function on.
+     * @param fn   The sprite function to call on all sprites.
+     * @param val  The value passed to the function for each sprite.
+     *
+     * @attribute suffix  with_value
+     */
+    void call_for_sprite_pack(const string &name, sprite_float_function *fn, float val);
 
     /**
      * Create a new sprite_pack with a given name. This pack can then be

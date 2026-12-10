@@ -1553,6 +1553,56 @@ namespace splashkit_lib
             LOG(WARNING) << "No sprite_pack named " + name + " to select.";
     }
 
+    void call_for_sprite_pack(const string &name, sprite_function *fn)
+    {
+        if ( not has_sprite_pack(name) )
+        {
+            LOG(WARNING) << "No sprite_pack named " + name + " to call function for.";
+            return;
+        }
+        _call_for_all_sprites(_sprite_packs[name], fn);
+    }
+
+    void call_for_sprite_pack(const string &name, sprite_float_function *fn, float val)
+    {
+        if ( not has_sprite_pack(name) )
+        {
+            LOG(WARNING) << "No sprite_pack named " + name + " to call function for.";
+            return;
+        }
+        _call_for_all_sprites(_sprite_packs[name], fn, val);
+    }
+
+    void draw_sprite_pack(const string &name)
+    {
+        if ( not has_sprite_pack(name) )
+        {
+            LOG(WARNING) << "No sprite_pack named " + name + " to draw.";
+            return;
+        }
+        _call_for_all_sprites(_sprite_packs[name], &_draw_sprite);
+    }
+
+    void update_sprite_pack(const string &name)
+    {
+        if ( not has_sprite_pack(name) )
+        {
+            LOG(WARNING) << "No sprite_pack named " + name + " to update.";
+            return;
+        }
+        _call_for_all_sprites(_sprite_packs[name], &_update_sprite_pct, 1.0);
+    }
+
+    void update_sprite_pack(const string &name, float val)
+    {
+        if ( not has_sprite_pack(name) )
+        {
+            LOG(WARNING) << "No sprite_pack named " + name + " to update.";
+            return;
+        }
+        _call_for_all_sprites(_sprite_packs[name], &_update_sprite_pct, val);
+    }
+
     void free_sprite_pack(const string &name)
     {
         if  (not has_sprite_pack(name)) return;
