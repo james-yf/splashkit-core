@@ -696,6 +696,88 @@ TEST_CASE("sprite pack functions can be used", "[sprite]")
         free_sprite(sprt);
         free_sprite(sprt2);
     }
+    SECTION("can confirm that only sprites in given pack are affected")
+    {
+        select_sprite_pack("default");
+        sprite s1 = create_sprite("s1", background_bmp);
+        sprite s2 = create_sprite("s2", background_bmp);
+
+        create_sprite_pack("test_call_pack");
+        select_sprite_pack("test_call_pack");
+        sprite s3 = create_sprite("s3", background_bmp);
+
+        call_for_sprite_pack("default", test_sprite_function);
+        REQUIRE(sprite_dx(s1) == 10.0);
+        REQUIRE(sprite_dx(s2) == 10.0);
+        REQUIRE(sprite_dx(s3) == 0.0);
+
+        free_sprite(s1);
+        free_sprite(s2);
+        free_sprite_pack("test_call_pack");
+    }
+    SECTION("can confirm that only sprites in given pack are affected by float function")
+    {
+        select_sprite_pack("default");
+        sprite s1 = create_sprite("s1", background_bmp);
+        sprite s2 = create_sprite("s2", background_bmp);
+
+        create_sprite_pack("test_call_float_pack");
+        select_sprite_pack("test_call_float_pack");
+        sprite s3 = create_sprite("s3", background_bmp);
+
+        call_for_sprite_pack("default", test_sprite_float_function, 5.0);
+        REQUIRE(sprite_dx(s1) == 5.0);
+        REQUIRE(sprite_dx(s2) == 5.0);
+        REQUIRE(sprite_dx(s3) == 0.0);
+
+        free_sprite(s1);
+        free_sprite(s2);
+        free_sprite_pack("test_call_float_pack");
+    }
+    SECTION("can update given sprite pack")
+    {
+        select_sprite_pack("default");
+        sprite s0 = create_sprite("s0", background_bmp);
+
+        create_sprite_pack("test_update_pack");
+        select_sprite_pack("test_update_pack");
+        for (int i = 1; i <= 20; i++)
+        {
+            std::string name = "s" + std::to_string(i);
+            sprite s = create_sprite(name, background_bmp);
+            sprite_set_dx(s, 5.0);
+        }
+        update_sprite_pack("test_update_pack");
+        for (int i = 1; i <= 20; i++)
+        {
+            REQUIRE(sprite_x(sprite_named("s" + std::to_string(i))) == 5.0);
+        }
+        REQUIRE(sprite_x(s0) == 0.0);
+        free_sprite(s0);
+        free_sprite_pack("test_update_pack");
+    }
+    SECTION("can update sprites in given sprite pack by a percentage")
+    {
+        select_sprite_pack("default");
+        sprite s0 = create_sprite("s0", background_bmp);
+
+        create_sprite_pack("test_update_pct_pack");
+        select_sprite_pack("test_update_pct_pack");
+        for (int i = 1; i <= 20; i++)
+        {
+            std::string name = "s" + std::to_string(i);
+            sprite s = create_sprite(name, background_bmp);
+            sprite_set_dx(s, 5.0);
+        }
+        update_sprite_pack("test_update_pct_pack", 0.5);
+        for (int i = 1; i <= 20; i++)
+        {
+            REQUIRE(sprite_x(sprite_named("s" + std::to_string(i))) == 2.5);
+        }
+        REQUIRE(sprite_x(s0) == 0.0);
+        free_sprite(s0);
+        free_sprite_pack("test_update_pct_pack");
+    }
 }
 void test_sprite_arrived_event(void *s, int evt)
 {
