@@ -165,7 +165,7 @@ void draw_rect_perimeter_by_collision(const rectangle& r, const vector_2d& dir, 
 
 void sprite_test()
 {
-    sprite sprt, s2, s3, s4;
+    sprite sprt, s2, s3, s4, s5, s6, s7;
     triangle tri, init_tri;
     triangle tri_b, init_tri_b;
     rectangle r;
@@ -195,6 +195,23 @@ void sprite_test()
     sprite_set_x(s4, 400);
     sprite_set_y(s4, 400);
     sprite_set_collision_kind(s4, AABB_COLLISIONS);
+
+    create_sprite_pack("test_pack");
+    select_sprite_pack("test_pack");
+    s5 = create_sprite(bitmap_named("rocket_sprt.png"));
+    sprite_set_x(s5, 0);
+    sprite_set_y(s5, 0);
+    sprite_set_collision_kind(s5, AABB_COLLISIONS);
+
+    s6 = create_sprite(bitmap_named("rocket_sprt.png"));
+    sprite_set_x(s6, 50);
+    sprite_set_y(s6, 0);
+    sprite_set_collision_kind(s6, AABB_COLLISIONS);
+
+    s7 = create_sprite(bitmap_named("rocket_sprt.png"));
+    sprite_set_x(s7, 100);
+    sprite_set_y(s7, 0);
+    sprite_set_collision_kind(s7, AABB_COLLISIONS);
 
     r = rectangle_from(400, 100, 100, 50);
     q = quad_from(r);
@@ -257,6 +274,7 @@ void sprite_test()
         draw_sprite(s2);
         draw_sprite(s3);
         draw_sprite(s4);
+        draw_sprite_pack("test_pack");
         
         if (sprite_rectangle_collision(sprt, r))
 		{
@@ -303,6 +321,27 @@ void sprite_test()
         {
             vector_2d dir = calculate_collision_direction(sprt, s4);
             resolve_collision(sprt, s4, dir);
+            draw_rect_perimeter_by_collision(sprite_collision_rectangle(sprt), dir, COLOR_RED, 4);
+        }
+
+        if (sprite_collision(sprt, s5))
+        {
+            vector_2d dir = calculate_collision_direction(sprt, s5);
+            resolve_collision(sprt, s5, dir);
+            draw_rect_perimeter_by_collision(sprite_collision_rectangle(sprt), dir, COLOR_RED, 4);
+        }
+
+        if (sprite_collision(sprt, s6))
+        {
+            vector_2d dir = calculate_collision_direction(sprt, s6);
+            resolve_collision(sprt, s6, dir);
+            draw_rect_perimeter_by_collision(sprite_collision_rectangle(sprt), dir, COLOR_RED, 4);
+        }
+
+        if (sprite_collision(sprt, s7))
+        {
+            vector_2d dir = calculate_collision_direction(sprt, s7);
+            resolve_collision(sprt, s7, dir);
             draw_rect_perimeter_by_collision(sprite_collision_rectangle(sprt), dir, COLOR_RED, 4);
         }
 
