@@ -749,6 +749,46 @@ TEST_CASE("can perform triangle geometry", "[triangle]")
         q = quad_from(rectangle_from(200.0, 200.0, 100.0, 100.0));
         REQUIRE_FALSE(triangle_quad_intersect(t, q));
     }
+    SECTION("can detect triangle ray intersection")
+    {
+        triangle  t            = triangle_from(point_at(0.0, 0.0), point_at(100.0, 0.0), point_at(0.0, 100.0));
+        point_2d  hit_point    = point_at(0.0, 0.0);
+        double    hit_distance = 0.0;
+
+        // Ray inside triangle, aimed right
+        point_2d  origin  = point_at(5.0, 5.0);
+        vector_2d heading = vector_to(1.0, 0.0);
+        REQUIRE(triangle_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x  == Catch::Detail::Approx(95.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y  == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(90.0).margin(__FLT_EPSILON__));
+
+        // Ray below triangle, aimed up at it
+        origin  = point_at(5.0, 100.0);
+        heading = vector_to(0.0, -1.0);
+        REQUIRE(triangle_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x  == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y  == Catch::Detail::Approx(95.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray in the bottom-right, aimed diagonally up-left at the triangle
+        origin  = point_at(100.0, 100.0);
+        heading = vector_to(-1.0, -1.0);
+        REQUIRE(triangle_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x  == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y  == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0 * sqrt(2.0)).margin(__FLT_EPSILON__));
+
+        // Ray in the bottom-right, aimed to the right, completely missing the triangle
+        origin       = point_at(100.0, 100.0);
+        heading      = vector_to(1.0, 0.0);
+        hit_point    = point_at(-1000.0, -1000.0);
+        hit_distance = -1000.0;
+        REQUIRE_FALSE(triangle_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x  == -1000.0);
+        REQUIRE(hit_point.y  == -1000.0);
+        REQUIRE(hit_distance == -1000.0);
+    }
 }
 TEST_CASE("can perform line geometry", "[line]")
 {

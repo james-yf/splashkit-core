@@ -120,13 +120,6 @@ namespace splashkit_lib
             return false;
         }
         
-        if (point_in_triangle(origin, tri))
-        {
-            hit_point = origin;
-            hit_distance = 0.0;
-            return true;
-        }
-        
         bool has_collision = false;
         double closest_distance = __DBL_MAX__;
 
