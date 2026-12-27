@@ -13,7 +13,6 @@ using namespace std;
 #include "window_manager.h"
 #include "graphics.h"
 #include "input.h"
-#include "text.h"
 
 using namespace splashkit_lib;
 
@@ -320,15 +319,6 @@ void test_ray_shape_intersection()
     cout << "Rectangle ray intersection test (should be true): " << rect_true << endl;
     cout << "Rectangle ray intersection test (should be false): " << rect_false << endl;
 
-    bool rect_perimeter_true = rectangle_perimeter_ray_intersection(point_at(90.0, 110.0), vector_to(1.0, 0.0), r1);
-    bool rect_perimeter_false = rectangle_perimeter_ray_intersection(point_at(90.0, 110.0), vector_to(__DBL_MIN__, 0.0), r1);
-
-    cout << "Rectangle perimeter ray intersection test (should be true): " << rect_perimeter_true << endl;
-    cout << "Rectangle perimeter ray intersection test (should be false): " << rect_perimeter_false << endl;
-
-    font fnt = get_system_font();
-    bool perimeter_mode_toggled = false;
-
     window w1 = open_window("Ray Intersection Tests", 600, 800);
     while ( !window_close_requested(w1) ) {
         process_events();
@@ -343,29 +333,16 @@ void test_ray_shape_intersection()
             player.x -= 1;
         if (key_down(RIGHT_KEY))
             player.x += 1;
-        if (key_typed(G_KEY))
-            perimeter_mode_toggled = !perimeter_mode_toggled;
 
         vector_2d player_heading = vector_point_to_point(player, mouse_position());
 
-        if (perimeter_mode_toggled)
-        {
-            r1_shape.intersection = rectangle_perimeter_ray_intersection(player, player_heading, r1, r1_shape.hit_point, r1_shape.distance);
-            c1_shape.intersection = circle_perimeter_ray_intersection(player, player_heading, c1, c1_shape.hit_point, c1_shape.distance);
-            t1_shape.intersection = triangle_perimeter_ray_intersection(player, player_heading, t1, t1_shape.hit_point, t1_shape.distance);
-            q1_shape.intersection = quad_perimeter_ray_intersection(player, player_heading, q1, q1_shape.hit_point, q1_shape.distance);
-            l1_shape.intersection = line_ray_intersection(player, player_heading, l1, l1_shape.hit_point, l1_shape.distance);
-        }
-        else
-        {
-            r1_shape.intersection = rectangle_ray_intersection(player, player_heading, r1, r1_shape.hit_point, r1_shape.distance);
-            c1_shape.intersection = circle_ray_intersection(player, player_heading, c1, c1_shape.hit_point, c1_shape.distance);
-            t1_shape.intersection = triangle_ray_intersection(player, player_heading, t1, t1_shape.hit_point, t1_shape.distance);
-            q1_shape.intersection = quad_ray_intersection(player, player_heading, q1, q1_shape.hit_point, q1_shape.distance);
-            l1_shape.intersection = line_ray_intersection(player, player_heading, l1, l1_shape.hit_point, l1_shape.distance);
-        }
+        r1_shape.intersection = rectangle_ray_intersection(player, player_heading, r1, r1_shape.hit_point, r1_shape.distance);
+        c1_shape.intersection = circle_ray_intersection(player, player_heading, c1, c1_shape.hit_point, c1_shape.distance);
+        t1_shape.intersection = triangle_ray_intersection(player, player_heading, t1, t1_shape.hit_point, t1_shape.distance);
+        q1_shape.intersection = quad_ray_intersection(player, player_heading, q1, q1_shape.hit_point, q1_shape.distance);
+        l1_shape.intersection = line_ray_intersection(player, player_heading, l1, l1_shape.hit_point, l1_shape.distance);
 
-        color ray_clr = perimeter_mode_toggled ? COLOR_GREEN : COLOR_BLUE;
+        color ray_clr = COLOR_BLUE;
         r1_shape.clr = ray_clr;
         c1_shape.clr = ray_clr;
         t1_shape.clr = ray_clr;
@@ -399,9 +376,6 @@ void test_ray_shape_intersection()
             default: // shape_type::NONE:
                 draw_line(COLOR_BLACK, player, point_offset_by(player, vector_multiply(unit_vector(player_heading), 1000.0)));
         };
-
-        string mode_label = perimeter_mode_toggled ? "Perimeter mode: ON (Press G to toggle)" : "Perimeter mode: OFF (Press G to toggle)";
-        draw_text(mode_label, COLOR_BLACK, fnt, 24, 50, 50);
 
         draw_rectangle(r1_shape.clr, r1);
         draw_circle(c1_shape.clr, c1);

@@ -50,90 +50,35 @@ namespace splashkit_lib
     bool distant_point_on_circle_heading(const point_2d &pt, const circle &c, const vector_2d &heading, point_2d &opposite_pt)
     {
         float dist, dot_prod;
-        point_2d pt_on_circle, chk_pt;
+        point_2d pt_on_circle;
         vector_2d to_center, head;
 
         head = unit_vector(heading);
 
-        //Move pt back 2 * radius to ensure it is outside of the circle...
-        //  but still on same alignment
-        chk_pt = point_offset_by(pt, vector_multiply(vector_invert(head), 2 * c.radius));
-        //DrawCircle(ColorBlue, chk_pt, 1);
-
-        dist = ray_circle_intersect_distance(chk_pt, head, c);
+        dist = ray_circle_intersect_distance(pt, head, c);
         if (dist < 0) return false;
 
-        // Get point on circle by moving from chk_pt dist distance in heading direction
-        pt_on_circle = point_offset_by(chk_pt, vector_multiply(head, dist));
-        //DrawLine(ColorMagenta, chk_pt, pt_on_circle);
-        //DrawCircle(ColorMagenta, pt_on_circle, 2);
+        if (point_in_circle(pt, c))
+        {
+            opposite_pt = point_offset_by(pt, vector_multiply(head, dist));
+            return true;
+        }
+
+        // Get point on circle by moving from pt dist distance in heading direction
+        pt_on_circle = point_offset_by(pt, vector_multiply(head, dist));
+
+        // Get point on circle by moving from pt dist distance in heading direction
+        pt_on_circle = point_offset_by(pt, vector_multiply(head, dist));
 
         //Project the ray to the other side of the circle
         to_center = vector_point_to_point(pt_on_circle, c.center);
         dot_prod = dot_product(to_center, head);
-        //WriteLn(dot_prod:4:2);
 
         opposite_pt = point_offset_by(pt_on_circle, vector_multiply(head, 2 * dot_prod));
-        //FillCircle(ColorRed, oppositePt, 2);
         return true;
     }
 
     float ray_circle_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c)
-    {
-        vector_2d to_circle, unit_heading;
-        float length, v, d;
-
-        unit_heading = unit_vector(ray_heading);
-        to_circle = vector_point_to_point(ray_origin, c.center);
-        length = vector_magnitude(to_circle);
-
-        v = dot_product(to_circle, unit_heading);
-        d = c.radius*c.radius - (length*length - v*v);
-
-        if (d < 0.0)
-            // if there was no intersection, return -1
-            return -1.0;
-        else
-            // return the distance to the (first) intersection point
-            return (v - sqrt(d));
-    }
-
-    bool circle_ray_intersection(const point_2d &origin, const vector_2d &heading, const circle &circ)
-    {
-        point_2d hit_point;
-        double hit_distance;
-        return circle_ray_intersection(origin, heading, circ, hit_point, hit_distance);
-    }
-
-    bool circle_ray_intersection(const point_2d &origin, const vector_2d &heading, const circle &circ, point_2d &hit_point, double &hit_distance)
-    {
-        vector_2d unit_heading = unit_vector(heading);
-        
-        // check whether unit heading is a zero vector
-        if (vector_magnitude_squared(unit_heading) < __DBL_EPSILON__)
-        {
-            return false;
-        }
-        
-        if (point_in_circle(origin, circ))
-        {
-            hit_point = origin;
-            hit_distance = 0.0;
-            return true;
-        }
-
-        float distance = ray_circle_intersect_distance(origin, unit_heading, circ);
-        if (distance < 0.0f)
-        {
-            return false;
-        }
-
-        hit_distance = static_cast<double>(distance);
-        hit_point = point_offset_by(origin, vector_multiply(unit_heading, hit_distance));
-        return true;
-    }
-
-    float ray_circle_perimeter_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c)
     {
         vector_2d to_circle, unit_heading;
         float length, v, d_sq, d;
@@ -157,14 +102,14 @@ namespace splashkit_lib
         return -1.0;
     }
 
-    bool circle_perimeter_ray_intersection(const point_2d &origin, const vector_2d &heading, const circle &circ)
+    bool circle_ray_intersection(const point_2d &origin, const vector_2d &heading, const circle &circ)
     {
         point_2d hit_point;
         double hit_distance;
-        return circle_perimeter_ray_intersection(origin, heading, circ, hit_point, hit_distance);
+        return circle_ray_intersection(origin, heading, circ, hit_point, hit_distance);
     }
 
-    bool circle_perimeter_ray_intersection(const point_2d &origin, const vector_2d &heading, const circle &circ, point_2d &hit_point, double &hit_distance)
+    bool circle_ray_intersection(const point_2d &origin, const vector_2d &heading, const circle &circ, point_2d &hit_point, double &hit_distance)
     {
         vector_2d unit_heading = unit_vector(heading);
 
@@ -173,7 +118,7 @@ namespace splashkit_lib
             return false;
         }
 
-        float distance = ray_circle_perimeter_intersect_distance(origin, unit_heading, circ);
+        float distance = ray_circle_intersect_distance(origin, unit_heading, circ);
         if (distance < 0.0f)
         {
             return false;
