@@ -641,6 +641,54 @@ TEST_CASE("can perform rectangle geometry", "[rectangle]")
         c = circle_at(300.0, 300.0, 50.0);
         REQUIRE_FALSE(rectangle_circle_intersect(r, c));
     }
+    SECTION("can calculate rectangle ray intersection")
+    {
+        rectangle r             = rectangle_from(100.0, 100.0, 100.0, 100.0);
+        point_2d  hit_point     = point_at(0.0, 0.0);
+        double    hit_distance  = 0.0;
+
+        // Ray at rect center, aimed at right edge
+        point_2d  origin  = point_at(150.0, 150.0);
+        vector_2d heading = vector_to(1.0, 0.0);
+        REQUIRE(rectangle_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x  == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y  == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray off-center inside rect, aimed right
+        origin  = point_at(120.0, 150.0);
+        heading = vector_to(1.0, 0.0);
+        REQUIRE(rectangle_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x  == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y  == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(80.0).margin(__FLT_EPSILON__));
+
+        // Ray to the right of the rect, aimed left at it
+        origin  = point_at(205.0, 150.0);
+        heading = vector_to(-1.0, 0.0);
+        REQUIRE(rectangle_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x  == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y  == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray in the top-left corner, aimed diagonally right-down at the rect
+        origin  = point_at(0.0, 0.0);
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(rectangle_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x  == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y  == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(100.0 * sqrt(2.0)).margin(__FLT_EPSILON__));
+
+        // Ray in the top-left corner, aimed to the left, completely missing the rect
+        origin       = point_at(0.0, 0.0);
+        heading      = vector_to(-1.0, 0.0);
+        hit_point    = point_at(-1000.0, -1000.0);
+        hit_distance = -1000.0;
+        REQUIRE_FALSE(rectangle_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x  == -1000.0);
+        REQUIRE(hit_point.y  == -1000.0);
+        REQUIRE(hit_distance == -1000.0);
+    }
 }
 TEST_CASE("can perform triangle geometry", "[triangle]")
 {

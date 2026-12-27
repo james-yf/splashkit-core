@@ -241,13 +241,6 @@ namespace splashkit_lib
             return false;
         }
         
-        if (point_in_rectangle(origin, rect))
-        {
-            hit_point = origin;
-            hit_distance = 0.0;
-            return true;
-        }
-
         // Compute the inverse of the ray direction (for faster calculations)
         vector_2d inv_dir = vector_to(1.0 / unit_heading.x, 1.0 / unit_heading.y);
 
@@ -269,9 +262,20 @@ namespace splashkit_lib
         }
 
         // Compute the point of intersection
-        hit_distance = min_intersection_distance;
-        vector_2d hit_vector = vector_multiply(unit_heading, min_intersection_distance);
-        hit_point = point_at(origin.x + hit_vector.x, origin.y + hit_vector.y);
+        if (min_intersection_distance < 0)
+        {
+            // Ray inside the rectangle
+            hit_distance = max_intersection_distance;
+            vector_2d hit_vector = vector_multiply(unit_heading, max_intersection_distance);
+            hit_point = point_at(origin.x + hit_vector.x, origin.y + hit_vector.y);
+        }
+        else
+        {
+            // Ray outside the rectangle
+            hit_distance = min_intersection_distance;
+            vector_2d hit_vector = vector_multiply(unit_heading, min_intersection_distance);
+            hit_point = point_at(origin.x + hit_vector.x, origin.y + hit_vector.y);
+        }
 
         return true;
     }
