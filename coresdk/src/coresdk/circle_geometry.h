@@ -141,6 +141,7 @@ namespace splashkit_lib
 
     /**
      * Calculates the distance from a ray cast from a point to a given circle.
+     * If the ray starts inside the circle, the distance is to the exit point.
      *
      * @param  ray_origin  The origin of the ray
      * @param  ray_heading The direction of the ray
@@ -151,7 +152,8 @@ namespace splashkit_lib
     float ray_circle_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c);
 
     /**
-     * Detects if a ray intersects a circle.
+     * Detects if a ray intersects a circle. If the ray starts inside the circle,
+     * the intersection point is the exit point.
      * 
      * @param origin        The starting point of the ray
      * @param heading       The direction of the ray as a vector
@@ -161,11 +163,11 @@ namespace splashkit_lib
     bool circle_ray_intersection(const point_2d &origin, const vector_2d &heading, const circle &circ);
 
     /**
-     * Detects if a ray intersects a circle. If an intersection is found, the
-     * `hit_point` and `hit_distance` are set to the point of intersection and the
-     * distance from the ray's origin to the intersection point. If the ray's `origin`
-     * is contained within the circle, `hit_point` is set to the `origin` and `hit_distance`
-     * is set to 0. If no intersection is found, `hit_point` and `hit_distance` are not modified.
+     * Detects if a ray intersects a circle. If an intersection is found,
+     * `hit_point` is set to the point of intersection and `hit_distance`
+     * the distance to it. If the ray's `origin` is inside the circle,
+     * these describe the exit point. If no intersection is found, neither
+     * parameter is modified.
      * 
      * @param origin        The starting point of the ray
      * @param heading       The direction of the ray as a vector
