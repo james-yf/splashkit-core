@@ -148,7 +148,7 @@ namespace splashkit_lib
      * @return             -1 if the ray does not hit the circle, otherwise the
      *                     distance from the origin to the circle bounds.
      */
-    float ray_circle_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c);
+    double ray_circle_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c);
 
     /**
      * Detects if a ray intersects a circle.

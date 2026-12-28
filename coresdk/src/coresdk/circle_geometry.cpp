@@ -49,7 +49,7 @@ namespace splashkit_lib
 
     bool distant_point_on_circle_heading(const point_2d &pt, const circle &c, const vector_2d &heading, point_2d &opposite_pt)
     {
-        float dist, dot_prod;
+        double dist, dot_prod;
         point_2d pt_on_circle;
         vector_2d to_center, head;
 
@@ -78,10 +78,10 @@ namespace splashkit_lib
         return true;
     }
 
-    float ray_circle_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c)
+    double ray_circle_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c)
     {
         vector_2d to_circle, unit_heading;
-        float length_sq, v, d_sq, d;
+        double length_sq, v, d_sq, d;
 
         unit_heading = unit_vector(ray_heading);
         to_circle = vector_point_to_point(ray_origin, c.center);
@@ -118,13 +118,13 @@ namespace splashkit_lib
             return false;
         }
 
-        float distance = ray_circle_intersect_distance(origin, unit_heading, circ);
-        if (distance < 0.0f)
+        double distance = ray_circle_intersect_distance(origin, unit_heading, circ);
+        if (distance < 0.0)
         {
             return false;
         }
 
-        hit_distance = static_cast<double>(distance);
+        hit_distance = distance;
         hit_point = point_offset_by(origin, vector_multiply(unit_heading, hit_distance));
         return true;
     }

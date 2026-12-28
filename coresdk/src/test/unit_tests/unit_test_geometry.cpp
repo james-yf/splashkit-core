@@ -311,25 +311,25 @@ TEST_CASE("can perform circle geometry", "[geometry]")
         circle c = circle_at(100.0, 100.0, 50.0);
         point_2d origin = point_at(155.0, 100.0);
         vector_2d heading = vector_to(-1.0, 0.0);
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0f).margin(__FLT_EPSILON__));
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0).margin(__DBL_EPSILON__));
         origin = point_at(45.0, 100.0);
         heading = vector_to(1.0, 0.0);
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0f).margin(__FLT_EPSILON__));
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0).margin(__DBL_EPSILON__));
         origin = point_at(100.0, 155.0);
         heading = vector_to(0.0, -1.0);
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0f).margin(__FLT_EPSILON__));
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0).margin(__DBL_EPSILON__));
         origin = point_at(100.0, 45.0);
         heading = vector_to(0.0, 1.0);
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0f).margin(__FLT_EPSILON__));
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0).margin(__DBL_EPSILON__));
         origin = point_at(100.0, 100.0 + EPSILON);
         heading = vector_to(0.0, 1.0);
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(50.0f).margin(__FLT_EPSILON__));
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(50.0).margin(__DBL_EPSILON__));
         origin = point_at(0.0, 0.0);
         heading = vector_to(1.0, 1.0);
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(100.0f * sqrt(2.0f) - 50.0f).margin(__FLT_EPSILON__));
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(100.0 * sqrt(2.0) - 50.0).margin(__DBL_EPSILON__));
         origin = point_at(0.0, 0.0);
         heading = vector_to(-1.0, 0.0);
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == -1.0f);
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == -1.0);
     }
     SECTION("can calculate ray circle perimeter intersect distance")
     {
@@ -338,37 +338,37 @@ TEST_CASE("can perform circle geometry", "[geometry]")
         circle c = circle_at(100.0, 100.0, 50.0);
 
         // Ray outside of the circle, aimed to the left at it
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0f).margin(__FLT_EPSILON__));
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0).margin(__DBL_EPSILON__));
 
         // Ray outside of the circle, aimed to the right at it
         origin = point_at(45.0, 100.0);
         heading = vector_to(1.0, 0.0);
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0f).margin(__FLT_EPSILON__));
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0).margin(__DBL_EPSILON__));
 
         // Ray outside of the circle, aimed up at it
         origin = point_at(100.0, 155.0);
         heading = vector_to(0.0, -1.0);
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0f).margin(__FLT_EPSILON__));
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0).margin(__DBL_EPSILON__));
 
         // Ray outside of the circle, aimed down at it
         origin = point_at(100.0, 45.0);
         heading = vector_to(0.0, 1.0);
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0f).margin(__FLT_EPSILON__));
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0).margin(__DBL_EPSILON__));
 
         // Ray inside the circle, aimed down at perimeter
         origin = point_at(100.0, 100.0 + EPSILON);
         heading = vector_to(0.0, 1.0);
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(50.0f).margin(__FLT_EPSILON__));
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(50.0).margin(__DBL_EPSILON__));
 
         // Ray outside the circle, aimed diagonally down-right at it
         origin = point_at(0.0, 0.0);
         heading = vector_to(1.0, 1.0);
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(100.0f * sqrt(2.0f) - 50.0f).margin(__FLT_EPSILON__));
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == Catch::Detail::Approx(100.0 * sqrt(2.0) - 50.0).margin(__DBL_EPSILON__));
 
         // Ray outside the circle, aimed left away from it
         origin = point_at(0.0, 0.0);
         heading = vector_to(-1.0, 0.0);
-        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == -1.0f);
+        REQUIRE(ray_circle_intersect_distance(origin, heading, c) == -1.0);
     }
     SECTION("can detect circle perimeter ray intersection")
     {
