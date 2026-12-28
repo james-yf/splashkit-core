@@ -84,6 +84,12 @@ namespace splashkit_lib
         double length_sq, v, d_sq, d;
 
         unit_heading = unit_vector(ray_heading);
+
+        if (vector_magnitude_squared(unit_heading) < __DBL_EPSILON__)
+        {
+            return -1.0;
+        }
+
         to_circle = vector_point_to_point(ray_origin, c.center);
         length_sq = dot_product(to_circle, to_circle);
 
