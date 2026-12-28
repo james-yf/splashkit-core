@@ -81,14 +81,14 @@ namespace splashkit_lib
     float ray_circle_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c)
     {
         vector_2d to_circle, unit_heading;
-        float length, v, d_sq, d;
+        float length_sq, v, d_sq, d;
 
         unit_heading = unit_vector(ray_heading);
         to_circle = vector_point_to_point(ray_origin, c.center);
-        length = vector_magnitude(to_circle);
+        length_sq = dot_product(to_circle, to_circle);
 
         v = dot_product(to_circle, unit_heading);
-        d_sq = c.radius*c.radius - (length*length - v*v);
+        d_sq = c.radius*c.radius - (length_sq - v*v);
 
         if (d_sq < 0.0)
             return -1.0;
