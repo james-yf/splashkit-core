@@ -952,6 +952,32 @@ TEST_CASE("can perform line geometry", "[line]")
         REQUIRE(hit_point.x == -1000.0);
         REQUIRE(hit_point.y == -1000.0);
         REQUIRE(hit_distance == -1000.0);
+
+        heading = vector_to(1.0, 0.0);
+
+        // Ray aiming right at a collinear segment ahead
+        l = line_from(point_at(2.0, 0.0), point_at(4.0, 0.0));
+        origin = point_at(0.0, 0.0);
+        REQUIRE(line_ray_intersection(origin, heading, l, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(2.0).margin(__DBL_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(0.0).margin(__DBL_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(2.0).margin(__DBL_EPSILON__));
+
+        // Ray starting on a collinear segment
+        l = line_from(point_at(-2.0, 0.0), point_at(4.0, 0.0));
+        REQUIRE(line_ray_intersection(origin, heading, l, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(0.0).margin(__DBL_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(0.0).margin(__DBL_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(0.0).margin(__DBL_EPSILON__));
+
+        // Ray aiming right with a collinear segment behind
+        l = line_from(point_at(-4.0, 0.0), point_at(-2.0, 0.0));
+        hit_point = point_at(-1000.0, -1000.0);
+        hit_distance = -1000.0;
+        REQUIRE_FALSE(line_ray_intersection(origin, heading, l, hit_point, hit_distance));
+        REQUIRE(hit_point.x == -1000.0);
+        REQUIRE(hit_point.y == -1000.0);
+        REQUIRE(hit_distance == -1000.0);
     }
     SECTION("can calculate lines from triangle")
     {
