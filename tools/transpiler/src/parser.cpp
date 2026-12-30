@@ -172,15 +172,45 @@ std::unique_ptr<clang::ASTConsumer> TopLevelAction::CreateASTConsumer(
 // Gives clang the compilation instructions, files, and action it needs to build the AST
 std::vector<CustomAST>* parseTestFiles(const std::vector<std::string> &filepaths, const fs::path &debugOutputDir)
 {
-    // Use these arguments when compiling ("Fixed" because it doesn't change per file)
-    clang::tooling::FixedCompilationDatabase compilations(
-        fs::current_path().string(),
+    std::vector<std::string> args = {
+        std::string("-I") + SPLASHKIT_BACKEND,
+        std::string("-I") + SPLASHKIT_CATCH,
+        std::string("-I") + SPLASHKIT_EASYLOGGING,
+        std::string("-I") + SPLASHKIT_CORESDK,
+        std::string("-I") + SPLASHKIT_TESTS,
+        std::string("-I") + (fs::path(SPLASHKIT_TESTS) / "unit_tests").string(),
+        std::string("-resource-dir=") + CLANG_RESOURCE_DIR
+    };
+
+    if (!std::string(MACOS_LIBCXX_DIR).empty())
+    {
+        args.push_back("-nostdinc++");
+        args.push_back("-isystem");
+        args.push_back(MACOS_LIBCXX_DIR);
+    }
+
+    args.push_back("-isystem");
+    args.push_back((fs::path(CLANG_RESOURCE_DIR) / "include").string());
+
+    if (!std::string(MACOS_SDK_INCLUDE_DIR).empty())
+    {
+        args.push_back("-isystem");
+        args.push_back(MACOS_SDK_INCLUDE_DIR);
+    }
+
+    for (const auto &entry : fs::directory_iterator(SPLASHKIT_EXTERNAL))
+    {
+        if (entry.is_directory())
         {
-            std::string("-I") + SPLASHKIT_BACKEND,
-            std::string("-I") + SPLASHKIT_CATCH,
-            std::string("-I") + SPLASHKIT_EASYLOGGING,
-            std::string("-I") + SPLASHKIT_CORESDK
-        });
+            args.push_back("-I" + entry.path().string());
+            auto incDir = entry.path() / "include";
+            if (fs::is_directory(incDir))
+                args.push_back("-I" + incDir.string());
+        }
+    }
+
+    // Use these arguments when compiling ("Fixed" because it doesn't change per file)
+    clang::tooling::FixedCompilationDatabase compilations(fs::current_path().string(), args);
 
     // Create a tool and assign the filepaths
     clang::tooling::ClangTool tool(compilations, filepaths);
