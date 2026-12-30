@@ -42,9 +42,11 @@ TEST_CASE("music can be loaded, controlled and freed", "[music]")
             REQUIRE(music_name(mus) == name);
             REQUIRE(music_filename(mus) == path_to_resource(filename, SOUND_RESOURCE));
             REQUIRE(music_named(name) == mus);
+            free_music(mus);
         }
         SECTION("can control music")
         {
+            mus = load_music(name, filename);
             REQUIRE(music_playing() == false);
             REQUIRE(music_paused() == false);
             play_music(mus);
@@ -59,9 +61,11 @@ TEST_CASE("music can be loaded, controlled and freed", "[music]")
             stop_music();
             REQUIRE(music_playing() == false);
             REQUIRE(music_paused() == false);
+            free_music(mus);
         }
         SECTION("can set music volume")
         {
+            mus = load_music(name, filename);
             play_music(mus, 1, 0.75f);
             REQUIRE(music_volume() == 0.75f);
             set_music_volume(1.0f);
@@ -70,9 +74,11 @@ TEST_CASE("music can be loaded, controlled and freed", "[music]")
             REQUIRE(music_volume() == 0.0f);
             set_music_volume(0.5f);
             REQUIRE(music_volume() == 0.5f);
+            free_music(mus);
         }
         SECTION("can free music")
         {
+            mus = load_music(name, filename);
             free_music(mus);
             REQUIRE(has_music(name) == false);
         }
