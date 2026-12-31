@@ -763,6 +763,14 @@ global using SplashKitSDK;
 global using static SplashKitSDK.SplashKit;)";
 
     usingsFile.close();
+
+    // Assembly info file
+    std::ofstream infoFile(outputDir / "AssemblyInfo.cs");
+
+    infoFile << R"(using Xunit;
+[assembly: CollectionBehavior(DisableTestParallelization = true)])";
+
+    infoFile.close();
 }
 
 std::string CSharpTranslator::toLowerCase(const std::string &name)
