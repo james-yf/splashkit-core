@@ -44,20 +44,26 @@ TEST_CASE("sound effects can be loaded, played and freed", "[sound_effect]")
             REQUIRE(sound_effect_name(snd) == name);
             REQUIRE(sound_effect_filename(snd) == path_to_resource(filename, SOUND_RESOURCE));
             REQUIRE(sound_effect_named(name) == snd);
+            free_sound_effect(snd);
         }
         SECTION("can play sound effect")
         {
+            snd = load_sound_effect(name, filename);
             REQUIRE(sound_effect_playing(snd) == false);
             play_sound_effect(snd);
             REQUIRE(sound_effect_playing(snd) == true);
+            free_sound_effect(snd);
         }
         SECTION("can stop sound effect")
         {
+            snd = load_sound_effect(name, filename);
             stop_sound_effect(snd);
             REQUIRE(sound_effect_playing(snd) == false);
+            free_sound_effect(snd);
         }
         SECTION("can free sound effect")
         {
+            snd = load_sound_effect(name, filename);
             free_sound_effect(snd);
             REQUIRE(has_sound_effect("error") == false);
         }
