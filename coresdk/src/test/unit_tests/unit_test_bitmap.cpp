@@ -126,10 +126,10 @@ TEST_CASE("bitmap bounding details can be retrieved", "[bitmap]")
         SECTION("can get bitmap cell circle with scale")
         {
             double scale = 2.0;
-            circle circ2 = bitmap_cell_circle(bmp, pt, scale);
-            REQUIRE(circ2.center.x == pt.x);
-            REQUIRE(circ2.center.y == pt.y);
-            REQUIRE(circ2.radius == center_corner_dist * scale);
+            circle circ3 = bitmap_cell_circle(bmp, pt, scale);
+            REQUIRE(circ3.center.x == pt.x);
+            REQUIRE(circ3.center.y == pt.y);
+            REQUIRE(circ3.radius == center_corner_dist * scale);
         }
     }
     free_bitmap(bmp);
