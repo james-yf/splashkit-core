@@ -91,9 +91,13 @@ TEST_CASE("sound effects can be loaded, played and freed", "[sound_effect]")
             REQUIRE(sound_effect_name(snd2) == name2);
             REQUIRE(sound_effect_filename(snd2) == path_to_resource(filename2, SOUND_RESOURCE));
             REQUIRE(sound_effect_named(name2) == snd2);
+
+            free_all_sound_effects();
         }
         SECTION("can free all sound effects")
         {
+            snd1 = load_sound_effect(name1, filename1);
+            snd2 = load_sound_effect(name2, filename2);
             free_all_sound_effects();
             REQUIRE(has_sound_effect(name1) == false);
             REQUIRE(has_sound_effect(name2) == false);

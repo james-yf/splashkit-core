@@ -106,9 +106,13 @@ TEST_CASE("music can be loaded, controlled and freed", "[music]")
             REQUIRE(music_name(mus2) == name2);
             REQUIRE(music_filename(mus2) == path_to_resource(filename2, SOUND_RESOURCE));
             REQUIRE(music_named(name2) == mus2);
+
+            free_all_music();
         }
         SECTION("can free all music")
         {
+            mus1 = load_music(name1, filename1);
+            mus2 = load_music(name2, filename2);
             free_all_music();
             REQUIRE(has_music(name1) == false);
             REQUIRE(has_music(name2) == false);
