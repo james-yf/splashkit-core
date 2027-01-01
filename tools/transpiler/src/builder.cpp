@@ -340,6 +340,14 @@ std::unique_ptr<Expression> ASTBuilder::buildExpression(const clang::Expr &expr)
 
         return buildConstructorExpression(*construct);
     }
+    // Array subscript expression
+    else if (auto *arraySub = llvm::dyn_cast<const clang::ArraySubscriptExpr>(&expr))
+    {
+        auto indexExpr = std::make_unique<IndexExpression>();
+        indexExpr->object = buildExpression(*arraySub->getBase());
+        indexExpr->index = buildExpression(*arraySub->getIdx());
+        return indexExpr;
+    }
     // Another clang wrapper for memory management - unwrap
     else if (auto *bind = llvm::dyn_cast<clang::CXXBindTemporaryExpr>(&expr))
     {
