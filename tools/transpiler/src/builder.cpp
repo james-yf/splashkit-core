@@ -752,8 +752,12 @@ std::vector<Section> ASTBuilder::buildSections(
 
             if (!compound) break;
 
+            // Prepend parent section name so subsections with identical names stay unique
+            std::string subSectionName =
+                (!sectionName.empty()) ? (sectionName + " - " + macroInfo.name) : macroInfo.name;
+
             // Explore section body
-            std::vector<Section> subsections = buildSections(runningStmts, *compound, macroInfo.name);
+            std::vector<Section> subsections = buildSections(runningStmts, *compound, subSectionName);
             // Add any subsections to the running list
             foundSections.insert(foundSections.end(), subsections.begin(), subsections.end());
         }
