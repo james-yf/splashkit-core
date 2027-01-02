@@ -913,6 +913,9 @@ std::string CSharpTranslator::translateType(const Type &cppType)
     // If it's void, leave it
     else if (cppType.name == "void")
         result += cppType.name;
+    // If it's void *, convert to IntPtr
+    else if (cppType.name == "void *")
+        result += "IntPtr";
     // Otherwise convert to pascal case
     else
         result += toPascalCase(cppType.name);
